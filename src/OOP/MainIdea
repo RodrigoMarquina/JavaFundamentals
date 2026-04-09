@@ -1,0 +1,56 @@
+
+Ok i get it so my plan is I will make an abstract class named create. then another two abstract classes. The grandfather will be creature.
+Then the two other abstract classes will be robot and living. in the living ill make two normal classes one dog and one human.
+For robot i will do travel robot and company robot. then Ill make a grandfather interface which will be goToGoal. two father interfaces which will be walking and driving.
+The human can walk and drive. the dog can only walk, the travel robot can only drive and the company robot can only walk.
+
+                Create (abstract)
+                    ↓
+               ┌───────────┐
+         Creature (abstract)
+               └───────────┘
+            /                \
+    Living (abstract)     Robot (abstract)
+       /     \              /           \
+  Human    Dog     TravelRobot   CompanyRobot
+
+ ✅ Create is a good base class if you want to generalize absolutely everything.
+
+ ✅ Creature acts as a more domain-specific root — excellent idea.
+
+ ✅ You correctly use abstract classes (Living, Robot) to divide the hierarchy by nature/type.
+
+ ✅ Then normal classes (Human, Dog, TravelRobot, CompanyRobot) inherit and implement specific behavior.
+
+              GoToGoal (interface)
+                 ↑
+         ┌───────────────┐
+   Walking (interface)  Driving (interface)
+
+✅ Perfect logic: GoToGoal is a super interface for general movement-related behaviors.
+
+✅ Walking and Driving extend it. That’s advanced and correct interface design.
+
+| Class        | Inherits From | Implements       |
+| ------------ | ------------- | ---------------- |
+| Human        | Living        | Walking, Driving |
+| Dog          | Living        | Walking          |
+| TravelRobot  | Robot         | Driving          |
+| CompanyRobot | Robot         | Walking          |
+
+
+src/
+├── creature/
+│   ├── Creature.java           // abstract class
+│   ├── Living.java            // abstract class
+│   ├── Robot.java             // abstract class
+│   ├── Dog.java               // concrete class
+│   ├── Human.java             // concrete class
+│   ├── TravelRobot.java       // concrete class
+│   ├── CompanyRobot.java      // concrete class
+├── behavior/
+│   ├── GoToGoal.java          // interface
+│   ├── Walkable.java          // interface
+│   ├── Drivable.java          // interface
+└── main/
+    └── Main.java              // entry point (with main method)
